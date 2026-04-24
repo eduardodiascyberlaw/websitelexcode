@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEXCOD — Soluções Tecnológicas para Advogados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   LEXCOD — Design System
+   Aesthetic: Dark Editorial + Legal Authority
+   Anti-slop: No Inter, no purple gradients,
+   no generic card layouts
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Palette — warm obsidian + copper */
+  --surface-0: #0a0a0a;
+  --surface-1: #111111;
+  --surface-2: #1a1a1a;
+  --surface-3: #242424;
+  --surface-card: #161616;
+  --copper: #c28a4e;
+  --copper-light: #d4a574;
+  --copper-glow: rgba(194, 138, 78, 0.15);
+  --cream: #f5f0e8;
+  --cream-muted: #c8c0b4;
+  --text-primary: #f5f0e8;
+  --text-secondary: #9a9490;
+  --text-tertiary: #5e5a56;
+  --red-accent: #c04040;
+  --green-accent: #4a9e6e;
+
+  /* Type scale — modular, 1.25 ratio */
+  --fs-hero: clamp(3.2rem, 8vw, 6.5rem);
+  --fs-h1: clamp(2.4rem, 5vw, 4rem);
+  --fs-h2: clamp(1.8rem, 3.5vw, 2.8rem);
+  --fs-h3: clamp(1.2rem, 2vw, 1.6rem);
+  --fs-body: clamp(0.95rem, 1.2vw, 1.1rem);
+  --fs-small: clamp(0.8rem, 0.9vw, 0.9rem);
+  --fs-caption: 0.75rem;
+  --fs-stat: clamp(3rem, 6vw, 5.5rem);
+
+  /* Spacing — 8px grid */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+  --space-2xl: 10rem;
+
+  /* Easing — intentional, not generic */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ═══ UTILITY ═══ */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem);
+}
+
+.serif { font-family: 'Playfair Display', Georgia, serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.copper { color: var(--copper); }
+.italic { font-style: italic; }
+
+/* ═══ REVEAL ANIMATIONS ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══ NAV ═══ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem 0;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease;
+}
+.nav.scrolled {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+.nav-logo svg { width: 36px; height: 36px; }
+.nav-logo-text {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.5rem;
+  background: var(--copper);
+  color: var(--surface-0);
+  border: none;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-out-expo), background 0.3s ease;
+  text-decoration: none;
+}
+.nav-cta:hover { transform: scale(1.04); background: var(--copper-light); }
+.nav-menu-btn {
+  width: 48px; height: 48px;
+  border: 1px solid var(--surface-3);
+  border-radius: 50%;
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+.nav-menu-btn:hover { border-color: var(--copper); }
+.nav-menu-btn span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nav-menu-btn span i {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: var(--space-2xl) 0 var(--space-lg);
+  overflow: hidden;
+}
+/* ─── Hero Background Video ─── */
+.hero-video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.55;
+  pointer-events: none;
+  filter: brightness(0.7) saturate(0.9);
+}
+.hero-video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.2) 40%, rgba(10,10,10,0.85) 100%),
+    radial-gradient(ellipse at 70% 30%, var(--copper-glow) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  background: var(--surface-2);
+  border: 1px solid var(--surface-3);
+  border-radius: 50px;
+  font-size: var(--fs-small);
+  color: var(--copper);
+  margin-bottom: var(--space-lg);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--green-accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--fs-hero);
+  font-weight: 400;
+  line-height: 1.05;
+  max-width: 900px;
+  margin-bottom: var(--space-md);
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--copper-light);
+}
+.hero-desc {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+}
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.2rem;
+  background: var(--copper);
+  color: var(--surface-0);
+  border: none;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(194, 138, 78, 0.25);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.2rem;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--surface-3);
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-out-expo);
+}
+.btn-secondary:hover { border-color: var(--copper); transform: translateY(-2px); }
+
+/* ═══ SCROLL INDICATOR BAR ═══ */
+.scroll-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--surface-3);
+  border-bottom: 1px solid var(--surface-3);
+  margin: 0;
+}
+.scroll-bar span {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.scroll-bar .arrow-down {
+  width: 48px; height: 48px;
+  border: 1px solid var(--copper);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s ease, transform 0.3s var(--ease-out-expo);
+  cursor: pointer;
+}
+.scroll-bar .arrow-down:hover {
+  background: var(--copper);
+  transform: translateY(3px);
+}
+.scroll-bar .arrow-down svg { width: 20px; height: 20px; stroke: var(--copper); }
+.scroll-bar .arrow-down:hover svg { stroke: var(--surface-0); }
+
+/* ═══ PRODUCTS ═══ */
+.products {
+  padding: var(--space-xl) 0;
+}
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(--copper-light); }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-3);
+  border-radius: 16px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s ease, transform 0.4s var(--ease-out-expo);
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+}
+.product-card:hover {
+  border-color: var(--copper);
+  transform: translateY(-4px);
+}
+.product-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--copper), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.product-card:hover::after { opacity: 1; }
+
+.product-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+/* Logo personalizada — usa imagem com mix-blend-mode */
+.product-logo-img {
+  width: 180px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+.product-logo-img.donna-logo {
+  width: 216px;
+  mix-blend-mode: screen;
+  filter: brightness(1.2) contrast(1.1);
+}
+.lexcorpus-logo-wrap {
+  width: 780px;
+  height: 300px;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-logo-img.lexcorpus-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: invert(1) brightness(1.8);
+  mix-blend-mode: screen;
+}
+.product-icon.guerrilha { display: none; /* substituído pela logo personalizada */ }
+.product-icon.donna { display: none; /* substituído pela logo personalizada */ }
+.product-icon.lexcorpus { display: none; /* substituído pela logo personalizada */ }
+.product-icon.lexbuild { display: none; /* substituído pela logo personalizada */ }
+.lexbuild-logo-wrap {
+  width: 260px;
+  height: 200px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-logo-img.lexbuild-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: brightness(1.2) contrast(1.1);
+}
+
+.product-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.75rem;
+}
+.product-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+.product-desc {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  flex-grow: 1;
+  margin-bottom: 2rem;
+}
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--surface-3);
+}
+.product-tag {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.product-arrow {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--copper);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.product-arrow:hover {
+  transform: scale(1.1) rotate(-45deg);
+  box-shadow: 0 4px 20px rgba(194, 138, 78, 0.3);
+}
+.product-arrow svg { width: 18px; height: 18px; stroke: var(--surface-0); }
+
+/* ═══ STATS ═══ */
+.stats {
+  padding: var(--space-xl) 0;
+  position: relative;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 500px;
+}
+.stats-visual {
+  background: var(--surface-2);
+  border-radius: 20px 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+}
+.stats-visual::before {
+  content: '§';
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25rem;
+  color: var(--surface-3);
+  position: absolute;
+  opacity: 0.3;
+  line-height: 1;
+}
+.stats-visual-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 3rem;
+}
+.stats-visual-text h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+.stats-visual-text p {
+  color: var(--text-secondary);
+  font-size: var(--fs-body);
+}
+.stats-data {
+  background: var(--surface-1);
+  border-radius: 0 20px 20px 0;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+.stat-item {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--surface-3);
+}
+.stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+.stat-number {
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-stat);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.stat-number span { font-size: 0.5em; color: var(--text-tertiary); }
+.stat-label {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 350px;
+}
+
+/* ═══ VIDEO SECTION ═══ */
+.video-section {
+  padding: var(--space-xl) 0;
+  background: var(--surface-1);
+}
+.video-wrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: var(--surface-2);
+  cursor: pointer;
+  border: 1px solid var(--surface-3);
+}
+.video-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(10,10,10,0.8));
+  z-index: 1;
+}
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.play-btn {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--copper);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s ease;
+}
+.video-wrapper:hover .play-btn {
+  transform: scale(1.12);
+  box-shadow: 0 0 60px rgba(194, 138, 78, 0.4);
+}
+.play-btn svg { width: 28px; height: 28px; fill: var(--surface-0); margin-left: 3px; }
+.video-caption {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--fs-h3);
+  font-style: italic;
+  color: var(--cream-muted);
+}
+
+/* ═══ ABOUT / ECOSYSTEM ═══ */
+.about {
+  padding: var(--space-2xl) 0;
+  background: var(--cream);
+  color: var(--surface-0);
+}
+.about-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+.about h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+  color: var(--surface-1);
+}
+.about h2 em { font-style: italic; color: var(--copper); }
+.about-text {
+  font-size: var(--fs-body);
+  color: #5e5a56;
+  line-height: 1.8;
+  margin-bottom: var(--space-md);
+}
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--surface-0);
+  text-decoration: none;
+  transition: gap 0.3s var(--ease-out-expo);
+}
+.about-link:hover { gap: 1.5rem; }
+.about-link::after {
+  content: '→';
+  font-size: 1.2rem;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+.about-link:hover::after { transform: translateX(4px); }
+.about-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.value-card {
+  background: rgba(10, 10, 10, 0.04);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: background 0.3s ease;
+}
+.value-card:hover { background: rgba(10, 10, 10, 0.07); }
+.value-card h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--surface-1);
+}
+.value-card p {
+  font-size: var(--fs-small);
+  color: #7a7470;
+  line-height: 1.6;
+}
+
+/* ═══ TESTIMONIALS ═══ */
+.testimonials {
+  padding: var(--space-xl) 0;
+  overflow: hidden;
+}
+.testimonials-track {
+  display: flex;
+  gap: 1.5rem;
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.testimonial-card {
+  flex-shrink: 0;
+  width: 400px;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-3);
+  border-radius: 16px;
+  padding: 2.5rem;
+}
+.testimonial-stars { color: var(--copper); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+.testimonial-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--cream-muted);
+  margin-bottom: 1.5rem;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.testimonial-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--copper);
+}
+.testimonial-info strong {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.testimonial-info span {
+  font-size: var(--fs-caption);
+  color: var(--text-tertiary);
+}
+
+/* ═══ CTA SECTION ═══ */
+.cta-section {
+  padding: var(--space-2xl) 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vw;
+  height: 80vw;
+  background: radial-gradient(circle, var(--copper-glow) 0%, transparent 50%);
+  pointer-events: none;
+}
+.cta-section h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: var(--space-sm);
+  position: relative;
+}
+.cta-section h2 em { font-style: italic; color: var(--copper-light); }
+.cta-subtitle {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+/* ═══ FOOTER ═══ */
+.footer {
+  border-top: 1px solid var(--surface-3);
+  padding: var(--space-xl) 0 var(--space-md);
+  position: relative;
+  overflow: hidden;
+}
+.footer-brand-huge {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(5rem, 14vw, 12rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--surface-2);
+  text-align: center;
+  line-height: 1;
+  margin-bottom: var(--space-lg);
+  user-select: none;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+.footer-about p {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 320px;
+  margin-top: 1rem;
+}
+.footer-col h5 {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 1.5rem;
+}
+.footer-col a {
+  display: block;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: var(--fs-small);
+  padding: 0.35rem 0;
+  transition: color 0.2s ease;
+}
+.footer-col a:hover { color: var(--copper); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--surface-3);
+  font-size: var(--fs-caption);
+  color: var(--text-tertiary);
+}
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+}
+.footer-socials a {
+  width: 36px; height: 36px;
+  border: 1px solid var(--surface-3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+.footer-socials a:hover { border-color: var(--copper); color: var(--copper); }
+
+/* ═══ MARQUEE TEXT ═══ */
+.marquee-section {
+  padding: var(--space-lg) 0;
+  overflow: hidden;
+  border-top: 1px solid var(--surface-3);
+  border-bottom: 1px solid var(--surface-3);
+}
+.marquee-inner {
+  display: flex;
+  gap: 3rem;
+  animation: marqueeText 25s linear infinite;
+  white-space: nowrap;
+}
+@keyframes marqueeText {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-inner span {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-style: italic;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+.marquee-inner span.dot {
+  color: var(--copper);
+  font-style: normal;
+}
+
+/* ═══ FEATURES DETAIL ═══ */
+.features {
+  padding: var(--space-xl) 0;
+  background: var(--surface-1);
+}
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.feature-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--surface-3);
+  padding: var(--space-lg) 0;
+  align-items: center;
+  transition: background 0.3s ease;
+}
+.feature-row:first-child { border-top: 1px solid var(--surface-3); }
+.feature-row:hover { background: var(--surface-2); }
+.feature-row-left {
+  padding-right: var(--space-lg);
+}
+.feature-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--fs-caption);
+  color: var(--copper);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.1em;
+}
+.feature-row h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.feature-row-right {
+  padding-left: var(--space-lg);
+  border-left: 1px solid var(--surface-3);
+}
+.feature-row-right p {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 450px;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 968px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .stats-visual { border-radius: 20px 20px 0 0; min-height: 300px; }
+  .stats-data { border-radius: 0 0 20px 20px; }
+  .about-inner { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .feature-row { grid-template-columns: 1fr; gap: var(--space-md); }
+  .feature-row-right { border-left: none; padding-left: 0; border-top: 1px solid var(--surface-3); padding-top: var(--space-md); }
+  .section-header { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+  .about-values { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .testimonial-card { width: 300px; }
+  .nav-cta span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="32" height="32" rx="8" stroke="#c28a4e" stroke-width="1.5"/>
+        <path d="M10 26V10h4l4 10 4-10h4v16h-3.5V16l-3.5 10h-2L13.5 16v10H10z" fill="#c28a4e"/>
+      </svg>
+      <span class="nav-logo-text">Lexcod</span>
+    </a>
+    <div class="nav-actions">
+      <a href="#products" class="nav-cta">
+        <span>Ver Soluções</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+      <button class="nav-menu-btn" aria-label="Menu">
+        <span><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <!-- VÍDEO DE FUNDO -->
+  <video class="hero-video-bg" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
+    <source src="presenter-web.mp4" type="video/mp4">
+    <source src="video-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
+  <div class="container">
+    <div class="hero-badge reveal">Tecnologia Jurídica desde 2018</div>
+    <h1 class="reveal reveal-delay-1">
+      Ferramentas criadas<br>
+      <em>por advogados,<br>para advogados.</em>
+    </h1>
+    <p class="hero-desc reveal reveal-delay-2">
+      Somos uma empresa de advogados que constrói soluções tecnológicas para transformar a prática jurídica. Da automação à formação, do conhecimento à execução.
+    </p>
+    <div class="hero-ctas reveal reveal-delay-3">
+      <a href="#products" class="btn-primary">
+        Explorar Soluções
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+      <a href="#about" class="btn-secondary">Conhecer a Lexcod</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCROLL BAR ═══ -->
+<div class="container">
+  <div class="scroll-bar">
+    <span>Ver Soluções</span>
+    <div class="arrow-down" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">O ecossistema<br><em>completo para advogados.</em></h2>
+      <a href="#" class="btn-secondary">Todas as Soluções</a>
+    </div>
+
+    <div class="products-grid">
+      <!-- ADVOCACIA DE GUERRILHA -->
+      <div class="product-card reveal">
+        <!-- Logo personalizada inline -->
+        <svg class="product-logo-img" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top decorative lines -->
+          <rect x="48" y="32" width="140" height="2.5" rx="1.25" fill="#c28a4e"/>
+          <rect x="312" y="32" width="140" height="2.5" rx="1.25" fill="#c28a4e"/>
+          <!-- ADVOCACIA -->
+          <text x="250" y="60" text-anchor="middle" font-family="'DM Sans',sans-serif" font-weight="800" font-size="32" letter-spacing="12" fill="#c28a4e">ADVOCACIA</text>
+          <!-- DE -->
+          <text x="250" y="95" text-anchor="middle" font-family="'Playfair Display',serif" font-style="italic" font-weight="400" font-size="28" fill="#c28a4e">DE</text>
+          <!-- GUERRILHA -->
+          <text x="250" y="165" text-anchor="middle" font-family="'DM Sans',sans-serif" font-weight="900" font-size="72" letter-spacing="4" fill="#c28a4e">GUERRILHA</text>
+          <!-- Perspective rays -->
+          <g fill="#c28a4e">
+            <polygon points="250,240 145,180 152,180"/>
+            <polygon points="250,240 165,180 175,180"/>
+            <polygon points="250,240 188,180 200,180"/>
+            <polygon points="250,240 215,180 230,180"/>
+            <polygon points="250,240 270,180 285,180"/>
+            <polygon points="250,240 300,180 312,180"/>
+            <polygon points="250,240 325,180 335,180"/>
+            <polygon points="250,240 348,180 355,180"/>
+          </g>
+          <!-- Bottom line -->
+          <rect x="145" y="250" width="210" height="2.5" rx="1.25" fill="#c28a4e"/>
+          <!-- Star decorations -->
+          <text x="115" y="158" text-anchor="middle" font-size="14" fill="#c28a4e">✦</text>
+          <text x="385" y="158" text-anchor="middle" font-size="14" fill="#c28a4e">✦</text>
+        </svg>
+        <span class="product-label">Plataforma de Formação</span>
+        <h3 class="product-name">Advocacia de Guerrilha</h3>
+        <p class="product-desc">
+          A plataforma que transforma advogados em estrategas. Playbooks interativos, vídeo-aulas práticas e fluxos de trabalho testados em casos reais. Formação que se aplica no dia seguinte, não no semestre seguinte.
+        </p>
+        <div class="product-footer">
+          <span class="product-tag">+2.400 advogados formados</span>
+          <div class="product-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- DONNA -->
+      <div class="product-card reveal reveal-delay-1">
+        <!-- Logo personalizada Donna -->
+        <img src="https://donna.advocaciadeguerrilha.com/assets/donna-logo-DqVf3nSi.png" alt="Donna" class="product-logo-img donna-logo">
+        <span class="product-label">Digital COO</span>
+        <h3 class="product-name">Donna</h3>
+        <p class="product-desc">
+          A sua Chief Operating Officer digital. Um sistema completo de gestão de escritório que organiza processos, controla prazos, distribui tarefas, gere clientes e automatiza a operação do dia a dia — para que se concentre no que realmente importa: advogar.
+        </p>
+        <div class="product-footer">
+          <span class="product-tag">Gestão completa do escritório</span>
+          <div class="product-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEXCORPUS -->
+      <div class="product-card reveal reveal-delay-2">
+        <!-- Logo personalizada Lexcorpus -->
+        <div class="lexcorpus-logo-wrap">
+          <img src="https://lexcorpus.pt/logo.svg" alt="Lexcorpus" class="product-logo-img lexcorpus-logo">
+        </div>
+        <span class="product-label">Base de Conhecimento</span>
+        <h3 class="product-name">Lexcorpus</h3>
+        <p class="product-desc">
+          O repositório jurídico inteligente. Legislação, doutrina e jurisprudência organizadas, indexadas e pesquisáveis com IA. Encontra em segundos o que antes demorava horas. O conhecimento jurídico na ponta dos dedos.
+        </p>
+        <div class="product-footer">
+          <span class="product-tag">Pesquisa semântica avançada</span>
+          <div class="product-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEXBUILD -->
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-icon lexbuild"></div>
+        <!-- Logo personalizada Lexbuild -->
+        <div class="lexbuild-logo-wrap">
+          <img src="logo-lexbuild-clean.png" alt="Lexbuild" class="product-logo-img lexbuild-logo">
+        </div>
+        <span class="product-label">Automação de Documentos</span>
+        <h3 class="product-name">Lexbuild</h3>
+        <p class="product-desc">
+          O construtor de documentos jurídicos automatizados. Cria modelos, define variáveis, gera documentos personalizados em massa. Contratos, procurações, requerimentos — sem erros, sem repetição, sem perder tempo.
+        </p>
+        <div class="product-footer">
+          <span class="product-tag">Zero erros de preenchimento</span>
+          <div class="product-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-section">
+  <div class="marquee-inner">
+    <span>Advocacia de Guerrilha</span><span class="dot">◆</span>
+    <span>Donna</span><span class="dot">◆</span>
+    <span>Lexcorpus</span><span class="dot">◆</span>
+    <span>Lexbuild</span><span class="dot">◆</span>
+    <span>Advocacia de Guerrilha</span><span class="dot">◆</span>
+    <span>Donna</span><span class="dot">◆</span>
+    <span>Lexcorpus</span><span class="dot">◆</span>
+    <span>Lexbuild</span><span class="dot">◆</span>
+    <span>Advocacia de Guerrilha</span><span class="dot">◆</span>
+    <span>Donna</span><span class="dot">◆</span>
+    <span>Lexcorpus</span><span class="dot">◆</span>
+    <span>Lexbuild</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ═══ STATS ═══ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stats-visual reveal">
+        <div class="stats-visual-text">
+          <h3>Construído<br><em>na trincheira.</em></h3>
+          <p>Cada ferramenta nasce de um problema real<br>enfrentado no nosso escritório.</p>
+        </div>
+      </div>
+      <div class="stats-data">
+        <div class="stat-item reveal">
+          <div class="stat-number">97<span>/100</span></div>
+          <div class="stat-label">Índice de satisfação dos utilizadores das nossas plataformas.</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-number">+3.200</div>
+          <div class="stat-label">Advogados já utilizam as ferramentas Lexcod no seu dia a dia.</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-number">+45.000</div>
+          <div class="stat-label">Documentos gerados automaticamente pelo Lexbuild desde o lançamento.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO ═══ -->
+<section class="video-section">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom: var(--space-md);">
+      <h2 class="section-title">Veja como <em>funciona.</em></h2>
+    </div>
+    <div class="video-wrapper reveal">
+      <div class="video-placeholder">
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <span class="video-caption">Como a Lexcod transforma escritórios</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES DETAIL ═══ -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom: 0;">
+      <h2 class="section-title">Porque escolher<br><em>a Lexcod?</em></h2>
+    </div>
+    <div class="features-list">
+      <div class="feature-row reveal">
+        <div class="feature-row-left">
+          <div class="feature-number">01</div>
+          <h3>Feito por quem <em>pratica.</em></h3>
+        </div>
+        <div class="feature-row-right">
+          <p>Não somos uma empresa de tecnologia a tentar entender advogados. Somos advogados que construíram a tecnologia que precisavam. Cada funcionalidade resolve um problema que vivemos na pele.</p>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-row-left">
+          <div class="feature-number">02</div>
+          <h3>Ecossistema <em>integrado.</em></h3>
+        </div>
+        <div class="feature-row-right">
+          <p>Advocacia de Guerrilha, Donna, Lexcorpus e Lexbuild comunicam entre si. A formação alimenta a prática, a IA acelera a execução, a base de conhecimento sustenta tudo. Um ciclo virtuoso completo.</p>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-row-left">
+          <div class="feature-number">03</div>
+          <h3>IA com <em>rigor jurídico.</em></h3>
+        </div>
+        <div class="feature-row-right">
+          <p>A nossa inteligência artificial não é genérica. É treinada em direito português, com supervisão de advogados experientes. Produz trabalho que pode ir direto para o tribunal — não sugestões vagas que precisam de ser reescritas.</p>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-row-left">
+          <div class="feature-number">04</div>
+          <h3>Resultados <em>mensuráveis.</em></h3>
+        </div>
+        <div class="feature-row-right">
+          <p>Advogados que usam o ecossistema Lexcod reportam uma redução média de 60% no tempo de redação de peças processuais e um aumento significativo na taxa de deferimento de providências cautelares.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="reveal">
+        <h2>Somos o ecossistema<br><em>dos advogados que<br>querem mais.</em></h2>
+        <p class="about-text">
+          A Lexcod nasceu de uma frustração: as ferramentas disponíveis para advogados não foram pensadas por advogados. Decidimos mudar isso. Combinamos a experiência de quem litiga todos os dias com a tecnologia mais avançada para criar soluções que realmente transformam a prática jurídica.
+        </p>
+        <p class="about-text">
+          A nossa missão é democratizar o acesso a ferramentas de excelência jurídica, tornando cada advogado mais eficiente, mais preparado e mais confiante.
+        </p>
+        <a href="#" class="about-link">Sobre Nós</a>
+      </div>
+      <div class="about-values reveal reveal-delay-2">
+        <div class="value-card">
+          <h4>Prática Real</h4>
+          <p>Cada ferramenta é testada em casos reais antes de chegar aos nossos utilizadores.</p>
+        </div>
+        <div class="value-card">
+          <h4>Rigor Técnico</h4>
+          <p>Supervisão jurídica permanente em cada funcionalidade de IA.</p>
+        </div>
+        <div class="value-card">
+          <h4>Comunidade</h4>
+          <p>Uma rede de advogados que partilham conhecimento e experiências.</p>
+        </div>
+        <div class="value-card">
+          <h4>Inovação</h4>
+          <p>Tecnologia de ponta aplicada com bom senso jurídico.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">O que dizem<br><em>os advogados.</em></h2>
+    </div>
+  </div>
+  <div class="testimonials-track">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">A Advocacia de Guerrilha mudou completamente a forma como abordo os meus casos. Os playbooks são ouro puro — apliquei no dia seguinte e o resultado foi imediato.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AR</div>
+        <div class="testimonial-info">
+          <strong>Ana Rodrigues</strong>
+          <span>Advogada · Lisboa</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">A Donna poupa-me pelo menos 3 horas por dia. Redige petições iniciais com uma qualidade que me surpreende — só preciso de ajustar detalhes específicos do caso.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">MC</div>
+        <div class="testimonial-info">
+          <strong>Marco Costa</strong>
+          <span>Advogado · Porto</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">O Lexcorpus é indispensável para pesquisa jurisprudencial. Encontro acórdãos relevantes em segundos, com contexto e ligações que antes demorava horas a descobrir.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SF</div>
+        <div class="testimonial-info">
+          <strong>Sofia Ferreira</strong>
+          <span>Advogada · Coimbra</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Com o Lexbuild automatizei todos os contratos repetitivos do escritório. O que demorava 45 minutos agora demora 2. Sem erros, sem stress, sem revisões intermináveis.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">PN</div>
+        <div class="testimonial-info">
+          <strong>Pedro Nunes</strong>
+          <span>Advogado · Braga</span>
+        </div>
+      </div>
+    </div>
+    <!-- Duplicate for infinite scroll -->
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">A Advocacia de Guerrilha mudou completamente a forma como abordo os meus casos. Os playbooks são ouro puro — apliquei no dia seguinte e o resultado foi imediato.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AR</div>
+        <div class="testimonial-info">
+          <strong>Ana Rodrigues</strong>
+          <span>Advogada · Lisboa</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">A Donna poupa-me pelo menos 3 horas por dia. Redige petições iniciais com uma qualidade que me surpreende — só preciso de ajustar detalhes específicos do caso.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">MC</div>
+        <div class="testimonial-info">
+          <strong>Marco Costa</strong>
+          <span>Advogado · Porto</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">O Lexcorpus é indispensável para pesquisa jurisprudencial. Encontro acórdãos relevantes em segundos, com contexto e ligações que antes demorava horas a descobrir.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SF</div>
+        <div class="testimonial-info">
+          <strong>Sofia Ferreira</strong>
+          <span>Advogada · Coimbra</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Com o Lexbuild automatizei todos os contratos repetitivos do escritório. O que demorava 45 minutos agora demora 2. Sem erros, sem stress, sem revisões intermináveis.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">PN</div>
+        <div class="testimonial-info">
+          <strong>Pedro Nunes</strong>
+          <span>Advogado · Braga</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="reveal">Pronto para transformar<br><em>a sua prática?</em></h2>
+    <p class="cta-subtitle reveal reveal-delay-1">Junte-se a milhares de advogados que já usam o ecossistema Lexcod para trabalhar melhor, mais rápido e com mais confiança.</p>
+    <div class="cta-buttons reveal reveal-delay-2">
+      <a href="#" class="btn-primary">
+        Começar Agora
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+      <a href="#" class="btn-secondary">Agendar Demonstração</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-brand-huge">LEXCOD</div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#" class="nav-logo" style="margin-bottom: 0;">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+            <rect x="2" y="2" width="32" height="32" rx="8" stroke="#c28a4e" stroke-width="1.5"/>
+            <path d="M10 26V10h4l4 10 4-10h4v16h-3.5V16l-3.5 10h-2L13.5 16v10H10z" fill="#c28a4e"/>
+          </svg>
+          <span class="nav-logo-text">Lexcod</span>
+        </a>
+        <p>Somos uma empresa de advogados que constrói soluções tecnológicas para transformar a prática jurídica portuguesa.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Soluções</h5>
+        <a href="#">Advocacia de Guerrilha</a>
+        <a href="#">Donna</a>
+        <a href="#">Lexcorpus</a>
+        <a href="#">Lexbuild</a>
+      </div>
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <a href="#">Sobre Nós</a>
+        <a href="#">Equipa</a>
+        <a href="#">Carreiras</a>
+        <a href="#">Contacto</a>
+      </div>
+      <div class="footer-col">
+        <h5>Recursos</h5>
+        <a href="#">Blog</a>
+        <a href="#">Documentação</a>
+        <a href="#">Suporte</a>
+        <a href="#">Termos</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Lexcod. Todos os direitos reservados.</span>
+      <div class="footer-socials">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="YouTube">yt</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+// ─── Scroll Reveal ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── Nav Scroll Effect ───
+const nav = document.getElementById('nav');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+  if (currentScroll > 80) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+  lastScroll = currentScroll;
+}, { passive: true });
+
+// ─── Counter Animation ───
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const text = el.textContent;
+      const match = text.match(/([+]?)(\d[\d.,]*)/);
+      if (!match) return;
+
+      const prefix = match[1];
+      const rawNum = match[2];
+      const hasDot = rawNum.includes('.');
+      const target = parseInt(rawNum.replace(/[.,]/g, ''));
+      const suffix = text.replace(match[0], '');
+
+      const duration = 1800;
+      const start = performance.now();
+
+      function animate(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const current = Math.floor(target * eased);
+
+        let formatted = current.toLocaleString('pt-PT');
+        el.innerHTML = prefix + formatted + suffix;
+
+        if (progress < 1) requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+// ─── Smooth Scroll for anchor links ───
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ─── Force Video Autoplay (file:// fix) ───
+const heroVideo = document.querySelector('.hero-video-bg');
+if (heroVideo) {
+  heroVideo.play().catch(() => {
+    // Autoplay blocked — try on first user interaction
+    const playOnce = () => {
+      heroVideo.play();
+      document.removeEventListener('click', playOnce);
+      document.removeEventListener('scroll', playOnce);
+    };
+    document.addEventListener('click', playOnce, { once: true });
+    document.addEventListener('scroll', playOnce, { once: true });
+  });
+  // Verify video loaded
+  heroVideo.addEventListener('error', () => {
+    console.error('Video failed to load. Check that presenter-web.mp4 is in the same folder as the HTML.');
+  });
+}
+</script>
+</body>
+</html>
